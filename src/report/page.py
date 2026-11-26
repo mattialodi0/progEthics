@@ -51,6 +51,7 @@ INDEX = (
     ("chapter-8-attributes", "Word-attribute associations", 1),
     ("chapter-8-sentiment", "Description sentiment", 1),
     ("chapter-8-diversity", "Vocabulary diversity", 1),
+    ("chapter-8-examples", "Qualitative examples", 1),
     ("chapter-8-vocabulary", "Stopwords and vocabulary", 1),
     ("chapter-9", "9. Cross-analysis and key findings", 0),
     ("chapter-9-answers", "Fairness questions", 1),

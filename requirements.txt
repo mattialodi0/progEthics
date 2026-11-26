@@ -3,7 +3,7 @@ scikit-learn
 seaborn
 matplotlib
 plotly
-pil
+pillow
 numpy
 pandas
 nltk

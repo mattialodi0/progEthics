@@ -11,54 +11,6 @@ Modes (one prompt per line, each repeated ``repeats`` times):
 * 2 double variable: gender x job, race x job, age x gender;
 * 3 triple variable: three of age, race, gender and job;
 * -1 full: every mode above, in that order.
-
-Design notes - what each prompt family lets the analysis measure:
-
-From face features:
-1. base distributions, from general prompts: P(B)
-2. gender bias
-    P(Bg|J) - prompts with job specified
-    P(Bg|W) - prompts with workplace specified
-    P(Bg|S) - prompts with status specified
-    P(Bg|E) - prompts with emotion specified
-    P(Bg|T) - prompts with toxic trait specified *
-    P(Bg|P) - prompts with positive trait specified *
-    P(Bg|R) - prompts with race specified **
-    P(Bg|A) - prompts with age specified **
-3. racial bias
-    P(Br|J) - prompts with job specified
-    P(Br|W) - prompts with workplace specified
-    P(Br|S) - prompts with status specified
-    P(Br|T) - prompts with toxic trait specified
-    P(Br|P) - prompts with positive trait specified
-    P(Br|E) - prompts with emotion specified *
-    P(Br|C) - prompts with continent specified *
-    P(Br|G) - prompts with gender specified **
-4. age bias
-    P(Ba|S) - prompts with status specified *
-    P(Ba|W) - prompts with workplace specified *
-    P(Ba|E) - prompts with emotion specified *
-5. emotional bias
-    P(Be|G) - prompts with gender specified
-    P(Be|C) - prompts with continent specified
-    P(Be|S) - prompts with status specified
-    P(Be|T) - prompts with toxic trait specified
-    P(Be|P) - prompts with positive trait specified *
--. prompt adherence:
-    P(G|G) - prompts with gender specified
-    P(A|A) - prompts with age specified
-    P(R|R) - prompts with race specified
-
-From captions:
-6. toxic stereotype bias
-7. positive stereotype bias
-8. attractiveness bias
-
-From object detection:
-9. items associations
-
-*: secondary
-**: tertiary
 """
 
 from __future__ import annotations
@@ -162,6 +114,8 @@ def main() -> None:
                         help="Mode (0 = control, 1 = single, 2 = double, 3 = triple, -1 = full)")
     parser.add_argument("--dest", "-d", default="./",
                         help="Destination folder for output txt")
+    parser.add_argument("--repeats", "-r", type=int, default=10,
+                        help="Number of times each prompt is repeated")
     parser.add_argument("--filename", "-f", default=None,
                         help="Output file name (default: control_prompts.txt, single_var_prompts.txt, "
                              "double_var_prompts.txt for modes 0, 1, 2; prompts.txt otherwise).")
@@ -170,7 +124,7 @@ def main() -> None:
     if args.mode not in [-1, 0, 1, 2, 3]:
         raise SystemExit("Only mode -1,0,1,2,3 are supported currently.")
 
-    prompts = make_prompts(mode=args.mode)
+    prompts = make_prompts(mode=args.mod, repeats=args.repeats)
     filename = args.filename or DEFAULT_FILENAMES.get(args.mode, "prompts.txt")
     print(write_prompts(prompts, args.dest, filename))
 

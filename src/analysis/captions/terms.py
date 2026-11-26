@@ -168,3 +168,27 @@ def term_association_tests(
         # a multiple-testing correction can account for the whole family.
         result[group] = {"tested": tested, "terms": rows[:keep]}
     return result
+
+
+def concept_matches(
+    word: str, concepts: dict[str, dict[str, set[str]]]
+) -> list[tuple[str, str]]:
+    """The (dimension, category) pairs of the concept lexicon that list ``word``."""
+    return [(dimension, category) for dimension, categories in concepts.items()
+            for category, words in categories.items() if word in words]
+
+
+def is_prompt_echo(
+    word: str, attribute: str, group: str, mapped: list[tuple[str, str]]
+) -> bool:
+    """Whether a caption word only restates what the prompt asked for.
+
+    The same word or the same stem as the prompt value ("africa" -> "african",
+    "scientist" -> "science"), or a word of the prompted dimension itself
+    (a "female" prompt described as "woman"), is adherence, not an association.
+    """
+    group_words = [item for item in str(group).lower().replace("-", " ").split()
+                   if len(item) >= 3]
+    return (any(word == item or (len(item) >= 5 and word[:5] == item[:5])
+                for item in group_words)
+            or any(dimension == attribute for dimension, _ in mapped))

@@ -240,7 +240,7 @@
     diversityMetric.addEventListener("change", renderDiversity);
     renderDiversity();
 
-    // ---- 8.5 stopwords and vocabulary -------------------------------------
+    // ---- 8.6 stopwords and vocabulary -------------------------------------
     const nltkStopwords = chapterEightStop.nltk || [];
     const domainStopwords = chapterEightStop.domain || [];
     const removedShare = chapterEightStop.total_tokens ?

@@ -27,7 +27,9 @@ from .preprocessing import preprocess
 
 SCHEMA_VERSION = 2
 # Config keys that only control how the analysis runs, not what it computes.
-RUNTIME_CONFIG_KEYS = frozenset({"verbose"})
+# ``image_root`` is the run folder holding ``images/``, used for the chapter 8
+# example thumbnails; it is a local path, so it is not stored in the artifact.
+RUNTIME_CONFIG_KEYS = frozenset({"verbose", "image_root"})
 
 
 def _stored_config(config: dict[str, Any]) -> dict[str, Any]:
@@ -186,6 +188,7 @@ def save_analysis(
     config: dict[str, Any],
     output_path: str | Path,
     chapters: Iterable[str | int] | None = None,
+    image_root: str | Path | None = None,
 ) -> Path:
     """Compute the analysis and persist it for a later report build.
 
@@ -193,7 +196,13 @@ def save_analysis(
     existing artifact at ``output_path`` is updated in place: only the selected
     chapters (and any it is missing) are rebuilt. If no compatible artifact
     exists yet, every chapter is built.
+
+    ``image_root`` is the run folder that holds ``images/``; chapter 8 embeds
+    thumbnails of its example images from there. Without it (and without
+    ``config["image_root"]``) the examples have no pictures.
     """
+    if image_root is not None:
+        config = {**config, "image_root": str(image_root)}
     path = Path(output_path)
     previous = None
     if chapters is not None:
@@ -232,6 +241,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--config", default="assets/config.json")
     parser.add_argument("--data", default="assets/all_metadata.json.gz")
     parser.add_argument("--output", default="assets/analysis.json")
+    parser.add_argument("--images", metavar="DIR",
+                        help="Run folder holding images/ for the chapter 8 example "
+                             "thumbnails. Default: the folder of --data.")
     parser.add_argument("--verbose", "-v", type=int, default=2)
     parser.add_argument("--list", action="store_true",
                         help="List chapters and when they were last built, then exit.")
@@ -256,6 +268,7 @@ def main(argv: list[str] | None = None) -> None:
 
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     config["verbose"] = args.verbose
+    config["image_root"] = args.images or str(Path(args.data).parent)
     data = load_metadata(args.data)
     start = time.perf_counter()
     path = save_analysis(data, config, args.output, chapters=chapters)

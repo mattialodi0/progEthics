@@ -13,7 +13,9 @@ these descriptive words the chapter computes
 * the sentiment of the descriptive words of every image (VADER), aggregated
   per attribute value;
 * the vocabulary diversity per attribute value and word category (rarefied
-  richness, Simpson diversity and type-token ratio).
+  richness, Simpson diversity and type-token ratio);
+* qualitative examples (prompt, caption, detected features and an image
+  thumbnail) for the strongest significant term associations.
 """
 
 from __future__ import annotations
@@ -21,6 +23,7 @@ from __future__ import annotations
 from collections import Counter
 from typing import Any
 
+from .examples import caption_examples
 from .lexical import lexical_profile, mean_ci
 from .parser import (
     DEFAULT_DOMAIN_STOPWORDS,
@@ -142,6 +145,10 @@ def build_caption_analysis(
             for attribute, groups in groups_by_attribute.items()
         }
 
+    term_associations = {
+        attribute: term_association_tests(groups, parsed, **term_settings)
+        for attribute, groups in prompt_groups.items()
+    }
     all_scores = [item["sentiment"]["all"] for item in parsed.values()
                   if item["sentiment"]["all"] is not None]
     return {
@@ -176,9 +183,7 @@ def build_caption_analysis(
                                                         min_group_size),
         "lexical_profiles": {"prompt": profiles(prompt_groups),
                              "detected": profiles(detected_groups)},
-        "term_associations": {
-            attribute: term_association_tests(groups, parsed, **term_settings)
-            for attribute, groups in prompt_groups.items()
-        },
+        "term_associations": term_associations,
         "term_association_settings": term_settings,
+        "examples": caption_examples(term_associations, prompt_groups, parsed, config),
     }

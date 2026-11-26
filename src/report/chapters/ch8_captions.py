@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..explain import chapter_header, findings, guide
+from ..explain import badge, chapter_header, esc, findings, guide, label, pct
 from ..insights import chapter_eight
 from ..static_files import script_json, static_text
 
@@ -12,9 +12,105 @@ _SCRIPT = static_text("chapter_8.js")
 _STYLE = static_text("chapter_8.css")
 
 
+def _highlight(caption: str, term: str) -> str:
+    """Escape a caption and mark the words that share the example term's stem."""
+    stem = term[:max(3, len(term) - 2)].lower()
+    words = []
+    for word in str(caption).split(" "):
+        stripped = word.strip(".,;:!?\"'()").lower()
+        marked = bool(stem) and stripped.startswith(stem)
+        words.append(f"<mark>{esc(word)}</mark>" if marked else esc(word))
+    return " ".join(words)
+
+
+def _example_image(image: dict[str, Any], term: str, size: int) -> str:
+    thumbnail = image.get("thumbnail")
+    picture = (
+        f'<img src="{esc(thumbnail)}" alt="{esc(image.get("prompt") or "")}" '
+        f'width="{size}" loading="lazy">'
+        if thumbnail else '<div class="ch8-noimage">Image not available</div>'
+    )
+    detected = ", ".join(f"{esc(attribute)}: {esc(value)}"
+                         for attribute, value in (image.get("detected") or {}).items()
+                         if value) or "no face detected"
+    objects = ", ".join(esc(item) for item in image.get("objects") or []) or "&ndash;"
+    return f"""<figure class="ch8-example-image">
+        {picture}
+        <figcaption>
+          <p><strong>Prompt:</strong> {esc(image.get("prompt") or "")}</p>
+          <p><strong>Caption:</strong> {_highlight(image.get("caption") or "", term)}</p>
+          <p class="note"><strong>Detected:</strong> {detected}<br>
+          <strong>Objects:</strong> {objects}</p>
+        </figcaption>
+      </figure>"""
+
+
+def _example_card(item: dict[str, Any], size: int) -> str:
+    images = "".join(_example_image(image, item["term"], size)
+                     for image in item.get("images") or [])
+    tag = " " + badge("candidate stereotype", "mid") if item.get("stereotype_candidate") else ""
+    attribute = label(item["attribute"])
+    return f"""<article class="plot-card ch8-example">
+        <h4>{esc(attribute)} = {esc(item["group"])} &rarr; &ldquo;{esc(item["term"])}&rdquo;{tag}</h4>
+        <p class="note">&ldquo;{esc(item["term"])}&rdquo; appears in
+          {pct(item["group_share"], 0)} of {item["group_n"]} captions for this prompt value vs
+          {pct(item["rest_share"], 0)} of {item["rest_n"]} for the other
+          {esc(attribute.lower())} values (q={item["q_value"]:.2g}). The images are a seeded
+          random sample of the captions that contain the word.</p>
+        <div class="ch8-example-images">{images}</div>
+      </article>"""
+
+
+def _examples_section(examples: dict[str, Any]) -> str:
+    items = examples.get("items") or []
+    size = int(examples.get("thumbnail_size") or 256)
+    if items:
+        body = "\n".join(_example_card(item, size) for item in items)
+    elif "items" in examples:
+        body = ('<p class="note">No caption word passed the selection: none is significant '
+                "after correction without restating the prompt.</p>")
+    else:
+        body = ('<p class="note">This artifact was built before chapter 8 had examples; '
+                "rebuild it with <code>--chapters 8</code>.</p>")
+    requested = examples.get("images_requested", 0)
+    found = examples.get("images_found", 0)
+    missing = ""
+    if items and found < requested:
+        missing = (f'<p class="note">{requested - found} of {requested} example images were '
+                   "not found, so they are shown without a picture. Keep the run&rsquo;s "
+                   "<code>images/</code> folder next to <code>all_metadata.json.gz</code> (or "
+                   "pass <code>--images</code>) and rebuild chapter 8 to embed them.</p>")
+    alpha = examples.get("alpha", 0.05)
+    return f"""
+  <section id="chapter-8-examples" aria-labelledby="chapter-8-examples-heading">
+    <h3 id="chapter-8-examples-heading">8.5 Qualitative examples</h3>
+    <p>Example images for the strongest caption-word associations of the prompt
+    attributes (the tests behind chapter 9). A word is shown only when its
+    association with a prompt value is significant after a Benjamini&ndash;Hochberg
+    correction over every tested word (q &lt; {alpha}) and does not merely restate
+    the prompt. Candidate stereotypes come first, with at most one example per
+    prompt value.</p>
+    {guide(
+        read="Each card names a prompt value and a word over-represented in its captions, "
+             "with the measured shares, followed by images whose caption contains the word: "
+             "the prompt, the caption (word highlighted), the detected face attributes and "
+             "the detected objects.",
+        look="Whether the word describes the person (appearance, clothing, condition) or the "
+             "scene, and whether the image shows it or only the captioner adds it.",
+        caution="Examples illustrate a measured pattern; they are not evidence on their own. "
+                "The caption, the detected attributes and the objects are all model outputs.",
+    )}
+    {missing}
+    {body}
+  </section>
+"""
+
+
 def render_chapter_eight(chapter_data: dict[str, Any]) -> str:
     """Render precomputed caption word associations, sentiment and diversity."""
-    serialized = script_json(chapter_data)
+    # The examples are rendered here; keep their thumbnails out of the script data.
+    serialized = script_json({key: value for key, value in chapter_data.items()
+                              if key != "examples"})
     return f"""
   <style>
 {_STYLE}  </style>
@@ -153,8 +249,9 @@ def render_chapter_eight(chapter_data: dict[str, Any]) -> str:
     <div class="ch8-table-wrap" id="chapter-8-diversity-table"></div>
   </section>
 
+{_examples_section(chapter_data.get("examples") or {})}
   <section id="chapter-8-vocabulary" aria-labelledby="chapter-8-vocabulary-heading">
-    <h3 id="chapter-8-vocabulary-heading">8.5 Stopwords and caption vocabulary</h3>
+    <h3 id="chapter-8-vocabulary-heading">8.6 Stopwords and caption vocabulary</h3>
     <p class="note">Documentation of the text preprocessing, for reproducibility: which
     words were removed before the analyses above and the full vocabulary that remained.</p>
     <p id="chapter-8-stopword-summary"></p>

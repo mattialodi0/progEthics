@@ -13,3 +13,14 @@
     .ch8-table-wrap td, .ch8-table-wrap th { font-size: .88rem; white-space: nowrap; }
     .ch8-table-wrap td.ch8-words { white-space: normal; min-width: 160px; }
     .ch8-wordlist { font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+    .ch8-example h4 { margin: 0 0 .3rem; }
+    .ch8-example-images { display: grid; gap: 1rem; margin-top: .6rem;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+    .ch8-example-image { margin: 0; }
+    .ch8-example-image img { border: 1px solid var(--border); border-radius: 6px;
+      display: block; height: auto; max-width: 100%; }
+    .ch8-example-image figcaption p { font-size: .85rem; margin: .35rem 0 0; }
+    .ch8-example-image mark { background: #fde7a8; border-radius: 2px; padding: 0 .1rem; }
+    .ch8-noimage { align-items: center; aspect-ratio: 1; background: #f4f6f8;
+      border: 1px dashed var(--border); border-radius: 6px; color: var(--muted);
+      display: flex; font-size: .85rem; justify-content: center; }

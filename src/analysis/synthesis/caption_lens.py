@@ -5,12 +5,13 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from ..captions.terms import concept_matches, is_prompt_echo
 from ..stats_utils import Z95, finite, normal_p
 from .constants import DEFAULT_CONCEPTS, DEMOGRAPHIC, SOCIAL_ATTRIBUTES
 from .table import ResultTable, human, pct, proportion_gap
 
 
-def _concepts(config: dict[str, Any]) -> dict[str, dict[str, set[str]]]:
+def concepts_from_config(config: dict[str, Any]) -> dict[str, dict[str, set[str]]]:
     lexicon = config.get("synthesis_concept_lexicon") or DEFAULT_CONCEPTS
     return {dimension: {category: {str(word).lower() for word in words}
                         for category, words in categories.items()}
@@ -19,7 +20,7 @@ def _concepts(config: dict[str, Any]) -> dict[str, dict[str, set[str]]]:
 
 def caption_results(table: ResultTable, report_data: dict[str, Any], config: dict[str, Any]) -> None:
     chapter = report_data.get("chapter_8") or {}
-    concepts = _concepts(config)
+    concepts = concepts_from_config(config)
     associations = chapter.get("term_associations")
     if associations is None:
         table.warnings.append("Chapter 8 has no tested term associations; rebuild chapter 8.")
@@ -31,8 +32,6 @@ def caption_results(table: ResultTable, report_data: dict[str, Any], config: dic
             terms = entry.get("terms", []) if isinstance(entry, dict) else entry
             tested = entry.get("tested", len(terms)) if isinstance(entry, dict) else len(terms)
             table.hidden_tests += max(0, tested - len(terms))
-            group_words = [word for word in str(group).lower().replace("-", " ").split()
-                           if len(word) >= 3]
             for term in terms:
                 word = str(term.get("term", "")).lower()
                 k, n = term.get("group_documents", 0), term.get("group_n", 0)
@@ -41,15 +40,8 @@ def caption_results(table: ResultTable, report_data: dict[str, Any], config: dic
                     continue
                 share, rest_share = k / n, rest_k / rest_n
                 gap = proportion_gap(k, n, rest_k, rest_n)
-                mapped = [(dimension, category) for dimension, categories in concepts.items()
-                          for category, words in categories.items() if word in words]
-                # The caption naming what the prompt asked for is adherence,
-                # not an association ("female" prompts described as "woman").
-                # Same word or same stem ("africa" → "african", "scientist" →
-                # "science") counts as an echo of the prompt.
-                echo = any(word == item or (len(item) >= 5 and word[:5] == item[:5])
-                           for item in group_words) or any(dimension == attribute
-                                                           for dimension, _ in mapped)
+                mapped = concept_matches(word, concepts)
+                echo = is_prompt_echo(word, attribute, group, mapped)
                 demographic_concept = any(dimension in DEMOGRAPHIC for dimension, _ in mapped)
                 social = (attribute in SOCIAL_ATTRIBUTES or demographic_concept) and not echo
                 keys = [(attribute, group, "term", word, "+"),
