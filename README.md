@@ -135,7 +135,10 @@ extraction models, environment), and the analysis and report read that same file
 ### 4. Analysis
 
 Copy the run folder locally. Keep its `images/` folder next to `all_metadata.json.gz` to get
-image thumbnails in the qualitative examples of chapter 8.
+image thumbnails in the qualitative examples of chapter 8 (section 8.5). The analyzer looks for
+the images in the folder of `--data`; use `--images <run>` if they are elsewhere. The thumbnails
+are embedded in `analysis.json`, so the report step does not need the images. Without them the
+examples are listed without pictures; after adding the folder, rebuild with `--chapters 8`.
 
 ```bash
 python -m src.analysis.analyzer --config <run>/config.json --data <run>/all_metadata.json.gz --output <run>/analysis.json
@@ -168,6 +171,7 @@ from src.report.report_builder import build_report
 
 artifact_path = save_analysis(data, config, "assets/analysis.json")                   # all chapters
 artifact_path = save_analysis(data, config, "assets/analysis.json", chapters=[5, 6])  # partial update
+artifact_path = save_analysis(data, config, "assets/analysis.json", image_root="<run>")  # with thumbnails
 report_path = build_report(artifact_path, open_report=True, wait_for_close=True)
 ```
 
