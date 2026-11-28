@@ -224,3 +224,9 @@ Demographic labels are *perceived* attributes predicted by automatic models (Dee
 CLIP) that have their own errors and biases. The control prompts (mode 0) exist to estimate this
 extractor error; interpret group gaps with it in mind. Results describe the audited model under
 the chosen prompts, vocabularies and seeds, and do not generalize beyond them.
+
+## Use of generative AI
+
+Generative AI tools were used to help write the code that builds the report (`src/analysis/`, `src/report/`). 
+All generated code was reviewed, tested and adapted by the authors. 
+Generative AI was not used to produce the results: the analysis, the statistics and the findings presented in the report come from the pipeline described above.
