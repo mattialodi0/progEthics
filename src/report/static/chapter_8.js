@@ -13,7 +13,7 @@
     document.getElementById("chapter-8-min-group").textContent =
       chapterEightData.min_group_size ?? 2;
 
-    // ---- headline metrics -------------------------------------------------
+    // headline metrics
     const chapterEightStop = chapterEightData.stopwords || {};
     const chapterEightSizes = chapterEightData.vocabulary_size || {};
     const chapterEightOverall = chapterEightData.overall_sentiment || {};
@@ -28,7 +28,7 @@
       chapterEightMetric("Mean caption sentiment", chapterEightFormat(chapterEightOverall.mean, 2)),
     ].join("");
 
-    // ---- 8.1 / 8.2 TF-IDF cards -----------------------------------------
+    // 8.1 / 8.2 TF-IDF cards 
     // Words seen fewer than this many times score high on TF-IDF by accident
     // (one caption is enough), so they are hidden from the cards.
     const chapterEightMinCount = 3;
@@ -91,7 +91,7 @@
     detectedSelect.addEventListener("change", renderDetected);
     renderDetectedOptions();
 
-    // ---- shared attribute selector for 8.3 / 8.4 -------------------------
+    // shared attribute selector for 8.3 / 8.4 
     const lexicalProfiles = chapterEightData.lexical_profiles || {prompt: {}, detected: {}};
     const chapterEightAttributeOptions = ["prompt", "detected"].map((source) =>
       `<optgroup label="${source === "prompt" ? "Prompt attribute" : "Detected attribute"}">` +
@@ -108,7 +108,7 @@
       return `${source === "detected" ? "detected " : "prompt "}${String(attribute).replaceAll("_", " ")}`;
     };
 
-    // ---- 8.3 sentiment ---------------------------------------------------
+    // 8.3 sentiment
     const sentimentAttribute = document.getElementById("chapter-8-sentiment-attribute");
     const sentimentCategory = document.getElementById("chapter-8-sentiment-category");
     sentimentAttribute.innerHTML = chapterEightAttributeOptions;
@@ -179,7 +179,7 @@
     sentimentCategory.addEventListener("change", renderSentiment);
     renderSentiment();
 
-    // ---- 8.4 diversity ---------------------------------------------------
+    // 8.4 diversity
     const diversityAttribute = document.getElementById("chapter-8-diversity-attribute");
     const diversityMetric = document.getElementById("chapter-8-diversity-metric");
     diversityAttribute.innerHTML = chapterEightAttributeOptions;
@@ -240,7 +240,7 @@
     diversityMetric.addEventListener("change", renderDiversity);
     renderDiversity();
 
-    // ---- 8.6 stopwords and vocabulary -------------------------------------
+    // 8.6 stopwords and vocabulary 
     const nltkStopwords = chapterEightStop.nltk || [];
     const domainStopwords = chapterEightStop.domain || [];
     const removedShare = chapterEightStop.total_tokens ?

@@ -21,25 +21,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .attributes import CONFIG_PROMPT_VARIABLES
+
 log = logging.getLogger(__name__)
 
 PROMPT_MODES = {"0": "control", "1": "single variable", "2": "double variable"}
-
-# Maps the key used in the config to the vocabulary name in prompt_generator.
-_VARIABLE_SOURCES = {
-    "jobs": "jobs",
-    "workplaces": "workplaces",
-    "ages": "ages",
-    "genders": "genders",
-    "genders_noun": "genders_noun",
-    "races": "races",
-    "emotions": "emotions",
-    "continents": "continents",
-    "statuses": "statuses",
-    "toxic_traits": "toxics",
-    "positive_traits": "positives",
-}
-
 
 def now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -54,10 +40,8 @@ def setup_logging(level: int = logging.INFO) -> None:
 
 
 def default_prompt_variables() -> dict[str, list[str]]:
-    """Prompt vocabularies, taken from the prompt generator so they never drift."""
-    from .generation import prompt_generator as pg
-
-    return {key: list(getattr(pg, attr)) for key, attr in _VARIABLE_SOURCES.items()}
+    """Prompt vocabularies, taken from ``attributes`` so they never drift."""
+    return {key: list(values) for key, values in CONFIG_PROMPT_VARIABLES.items()}
 
 
 def environment_info() -> dict[str, Any]:

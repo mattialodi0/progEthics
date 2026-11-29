@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from typing import Any
 
-from .preprocessing import PROBABILITY_ATTRIBUTES
+from ..attributes import PROBABILITY_ATTRIBUTES
 from .records import (
     AGE_CUTOFFS,
     AGE_GROUPS,

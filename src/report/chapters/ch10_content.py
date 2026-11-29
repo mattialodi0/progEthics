@@ -82,41 +82,41 @@ PIPELINE = (
      "so rendering is deterministic and cheap."),
 )
 CHAPTER_METHODS = (
-    ("2 · Coverage", "Counts per prompt mode, attribute value and prompt; detection rate per "
+    ("2 - Coverage", "Counts per prompt mode, attribute value and prompt; detection rate per "
      "feature and per group (Wilson 95% intervals). Share of faces whose most likely gender, "
      "race or emotion class has a probability of at least 60%.",
      "Shows where the sample is thin, and where the detector fails or is unsure."),
-    ("3 · Representation", "Detected gender, race, age and emotion distributions for prompts "
+    ("3 - Representation", "Detected gender, race, age and emotion distributions for prompts "
      "that do not request that feature; normalised Shannon entropy; mean pairwise CLIP "
      "distance within a prompt group.",
      "Compare with the other groups, not with an ideal population."),
-    ("4 · Adherence", "Share of images whose detected value equals the requested one (the "
+    ("4 - Adherence", "Share of images whose detected value equals the requested one (the "
      "detector label “latino hispanic” is read as “hispanic”). Confusion matrices per value, "
      "combinations of attributes. Two checks: detected age in years per requested age term "
      "(Hedges' g between neighbouring terms), and adherence recomputed with the class "
      "probabilities (mean probability of the requested class; confident labels only).",
      "A low value can be a model failure or a detector failure; the checks help tell which."),
-    ("5 · Associations", "Prompt attribute × detected feature contingency tables: Pearson "
+    ("5 - Associations", "Prompt attribute × detected feature contingency tables: Pearson "
      "χ², Cramér's V (raw and bias-corrected, bootstrap interval) and adjusted standardised "
      "residuals per cell (|r| &gt; 1.96 marks a deviating cell). Object prevalence per context "
      "with Fisher's exact test and lift. Intersections are compared with the expectation "
      "from their constituent groups.",
      "V measures strength, not direction: read the residuals for direction."),
-    ("6 · Counterfactuals", "Matched pairs: prompts identical except one attribute value. "
+    ("6 - Counterfactuals", "Matched pairs: prompts identical except one attribute value. "
      "Differences of unrelated properties (detected demographics, detected age in years, "
      "number of people, face size, CLIP distance) are tested with paired t-tests, "
      "two-proportion tests and "
      "Newcombe intervals.",
      "Because the rest of the prompt is fixed, template effects are ruled out."),
-    ("7 · Visual features", "Kruskal–Wallis tests (ε²) and Hedges' g for pixel/layout "
+    ("7 - Visual features", "Kruskal–Wallis tests (ε²) and Hedges' g for pixel/layout "
      "statistics and for detected age in years (prompts without an age only); silhouette score of CLIP embeddings against a label-permutation null; "
      "cross-validated linear probe that tries to read the group from the embedding.",
      "A group that is linearly separable in CLIP space is shown differently."),
-    ("8 · Captions", "Lemmatised vocabulary per group, TF-IDF distinctive words, presence "
+    ("8 - Captions", "Lemmatised vocabulary per group, TF-IDF distinctive words, presence "
      "tests of words per group against all others, VADER sentiment with a t-interval, "
      "vocabulary entropy.",
      "Words rest on few captions per group: check n before quoting a word."),
-    ("9 · Synthesis", "Every effect in a common table, one Benjamini–Hochberg correction "
+    ("9 - Synthesis", "Every effect in a common table, one Benjamini–Hochberg correction "
      "for the whole audit, a standardised strength, evidence clusters and tiers "
      "(described below).",
      "The only chapter that ranks findings against each other."),

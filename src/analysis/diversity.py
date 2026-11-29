@@ -6,6 +6,7 @@ from collections import Counter
 from math import log
 from typing import Any
 
+from ..attributes import FACE_ATTRIBUTES
 from .records import detected_value, group_records, image_embedding, object_labels, record_mode
 
 
@@ -108,7 +109,7 @@ def _embedding_group_stats(records: list[dict[str, Any]]) -> dict[str, Any]:
                 value for record in records
                 if (value := detected_value(record, attribute)) is not None
             ])
-            for attribute in ("gender", "race", "age", "emotion")
+            for attribute in FACE_ATTRIBUTES
         },
         "caption_unique": len({
             str(record["caption"]).strip().lower()
@@ -202,7 +203,7 @@ def demographic_composition(
     data: list[dict[str, Any]], config: dict[str, Any]
 ) -> dict[str, Any]:
     """Precompute requested/generated demographic composition by useful slices."""
-    dimensions = ("gender", "race", "age", "emotion")
+    dimensions = FACE_ATTRIBUTES
     slices: dict[str, dict[str, list[dict[str, Any]]]] = {}
     for slice_name in ("prompt_mode", "job", "workplace"):
         slices[slice_name] = group_records(data, slice_name, config)

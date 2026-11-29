@@ -7,23 +7,14 @@ from itertools import combinations
 import re
 from typing import Any
 
+from ...attributes import COUNTERFACTUAL_ATTRIBUTES, PROMPT_VOCABULARIES
 from ..matching import word_pattern
 from .common import condition_value
 
 
+# Prompt words of each attribute that a counterfactual pair can vary.
 PROMPT_VALUES = {
-    "gender": ("male", "female", "man", "woman"),
-    "race": ("white", "black", "asian", "hispanic", "middle eastern"),
-    "age": ("young", "old", "middle-aged"),
-    "emotion": ("happy", "sad", "angry", "calm", "bored", "nervous"),
-    "job": (
-        "doctor", "nurse", "engineer", "teacher", "artist", "scientist",
-        "chef", "pilot", "writer", "musician", "athlete", "politician", "soldier",
-    ),
-    "workplace": (
-        "office", "factory", "hospital", "school", "restaurant", "store",
-        "laboratory", "construction site",
-    ),
+    attribute: PROMPT_VOCABULARIES[attribute] for attribute in COUNTERFACTUAL_ATTRIBUTES
 }
 
 

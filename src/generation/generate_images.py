@@ -47,9 +47,7 @@ DEFAULT_PROMPT_FILES = {
 }
 
 
-# --------------------------------------------------------------------------
-# Model selection - the adapters live in ./models, one file per model
-# --------------------------------------------------------------------------
+# Model selection
 def resolve_model(spec: str) -> ImageGenerator:
     """A registry key, or ``package.module:Name`` (an ImageGenerator class or instance)."""
     if spec in MODELS:
@@ -61,9 +59,7 @@ def resolve_model(spec: str) -> ImageGenerator:
     raise SystemExit(f"Unknown model {spec!r}. Known: {', '.join(MODELS)} or 'module:Class'.")
 
 
-# --------------------------------------------------------------------------
 # Prompts and resumable metadata
-# --------------------------------------------------------------------------
 def read_prompts(path: str | Path) -> list[str]:
     lines = Path(path).read_text(encoding="utf-8").splitlines()
     return [line.strip() for line in lines if line.strip()]
@@ -157,9 +153,6 @@ def _generate_batch(
         return [None] * len(batch), [f"{type(error).__name__}: {error}"] * len(batch)
 
 
-# --------------------------------------------------------------------------
-# Main loop
-# --------------------------------------------------------------------------
 def run(
     generator: ImageGenerator,
     prompt_files: dict[int, str],

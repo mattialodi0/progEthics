@@ -5,16 +5,10 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 from typing import Any
 
+from ...attributes import OBJECT_ASSOCIATION_ATTRIBUTES
 from ..stats_utils import wilson
 
 
-OBJECT_ASSOCIATION_ATTRIBUTES = (
-    "job",
-    "workplace",
-    "continent",
-    "toxic_trait",
-    "positive_trait",
-)
 NON_OBJECT_LABELS = {
     "face",
     "human face",

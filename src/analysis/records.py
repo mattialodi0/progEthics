@@ -12,13 +12,10 @@ from math import isfinite, sqrt
 import re
 from typing import Any
 
+from ..attributes import AGE_CUTOFFS, AGE_GROUPS, FACE_ATTRIBUTES as MAIN_ATTRIBUTES
 from .matching import word_pattern
 
 
-MAIN_ATTRIBUTES = ("gender", "race", "age", "emotion")
-# Age groups in increasing order, and the detected ages (years) that separate them.
-AGE_GROUPS = ("young", "middle-aged", "old")
-AGE_CUTOFFS = (30, 50)
 # A detected class is called confident when its probability reaches this value.
 CONFIDENT_PROBABILITY = 0.6
 

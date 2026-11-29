@@ -14,6 +14,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Any, Callable
 
+from ..attributes import FACE_ATTRIBUTES
 from .bias import collect_bias_stats
 from .counterfactual import build_counterfactual_analysis
 from .coverage import build_coverage
@@ -62,7 +63,7 @@ def build_demographic_diversity(
     """Chapter 3: demographic composition and diversity metrics."""
     diversity = diversity_metrics(data, config)
     return {
-        "dimensions": ["gender", "race", "age", "emotion"],
+        "dimensions": list(FACE_ATTRIBUTES),
         "composition": demographic_composition(data, config),
         "diversity": diversity,
         "prompt_modes": sorted(diversity["available_prompt_modes"]),

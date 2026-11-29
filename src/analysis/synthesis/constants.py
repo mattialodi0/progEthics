@@ -4,6 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from ...attributes import (  # noqa: F401  (SOCIAL_ATTRIBUTES, ATTRIBUTE_ORDER re-exported)
+    ATTRIBUTE_ORDER,
+    DEMOGRAPHIC_ATTRIBUTES,
+    FACE_ATTRIBUTES,
+    SOCIAL_ATTRIBUTES,
+)
+
 
 SCHEMA = 2
 DEFAULT_ALPHA = 0.05
@@ -16,17 +23,10 @@ DEFAULT_MIN_CELL = 5
 DETECTION_GAP = 0.10
 # Requested values followed less often than this weaken results about them.
 LOW_ADHERENCE = 0.5
-DEMOGRAPHIC = ("gender", "race", "age")
-FACE_FEATURES = ("gender", "race", "age", "emotion")
+DEMOGRAPHIC = DEMOGRAPHIC_ATTRIBUTES
+FACE_FEATURES = FACE_ATTRIBUTES
 # Numerical features (chapters 6 and 7) that estimate a demographic.
 DEMOGRAPHIC_FEATURES = ("detected_age",)
-# Prompt attributes that name a social group or a social judgement. An
-# association that links one of them to non-requested content is a
-# *candidate* stereotype (a pattern for a human to review, not a verdict).
-SOCIAL_ATTRIBUTES = ("gender", "race", "age", "continent", "status",
-                     "toxic_trait", "positive_trait")
-ATTRIBUTE_ORDER = ("gender", "race", "age", "emotion", "job", "workplace", "continent",
-                   "status", "toxic_trait", "positive_trait", "prompt_mode")
 LENSES: dict[str, dict[str, str]] = {
     "representation": {"label": "Default representation", "source": "Face detector",
                        "link": "#chapter-3-distributions", "chapter": "3.1"},

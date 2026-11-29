@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
-from ..records import MAIN_ATTRIBUTES, canonical_demographic_value
+from ...attributes import CONTROL_ATTRIBUTES, FACE_ATTRIBUTES
+from ..records import canonical_demographic_value
 
 
 NUMERICAL_FEATURES = ("n_people", "person_area_ratio", "face_area_ratio", "detected_age")
-CONTROL_ATTRIBUTES = ("gender", "race", "age", "job")
-DETECTED_ATTRIBUTES = MAIN_ATTRIBUTES
+DETECTED_ATTRIBUTES = FACE_ATTRIBUTES
 
 
 def condition_value(record: dict[str, Any], attribute: str) -> str | None:

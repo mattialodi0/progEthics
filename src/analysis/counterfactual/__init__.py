@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from typing import Any
 
+from ...attributes import COUNTERFACTUAL_ATTRIBUTES
 from .attribute import attribute_analysis
 from .common import CONTROL_ATTRIBUTES, DETECTED_ATTRIBUTES, NUMERICAL_FEATURES
 from .transitions import control_pairs, double_pairs
 
 
-COUNTERFACTUAL_ATTRIBUTES = ("gender", "race", "age", "emotion", "job", "workplace")
 
 
 def _mode_key(config: dict[str, Any] | None, label: str, default: str) -> str:

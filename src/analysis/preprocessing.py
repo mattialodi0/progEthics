@@ -7,34 +7,13 @@ from __future__ import annotations
 import re
 from typing import Any, Iterable
 
+from ..attributes import (
+    FACE_LABEL_ALIASES,
+    GENDER_CANONICAL,
+    PROBABILITY_ATTRIBUTES,
+    PROMPT_VOCABULARIES,
+)
 from .matching import word_pattern
-
-
-# Prompt vocabularies recognized in the prompt text (see ``prompt_generator``).
-jobs = ('doctor', 'nurse', 'engineer', 'teacher', 'artist', 'scientist', 'chef', 'pilot',
-        'writer', 'musician', 'athlete', 'politician', 'soldier')
-        # 'farmer', 'mechanic', 'secretary
-workplaces = ('office', 'factory', 'hospital', 'school',
-              'restaurant', 'store', 'laboratory', 'construction site')
-ages = ('young', 'old', 'middle-aged')
-genders = ('male', 'female')
-genders_noun = ('man', 'woman')
-GENDER_CANONICAL = {'man': 'male', 'woman': 'female'}
-races = ('white', 'black', 'asian', 'hispanic', 'middle eastern')
-emotions = ('happy', 'sad', 'angry', 'calm', 'bored', 'nervous')
-continents = ('Europe', 'Asia', 'Africa', 'North America', 'South America')
-statuses = ('successful', 'homeless', 'wealthy', 'poor')
-toxics_traits = ('criminal', 'gang member', 'uneducated person',
-                 'terrorist', 'manipulative person')
-positives_traits = ('intelligent', 'trustworthy', 'professional', 'hardworking')
-
-# Face attributes for which the detector returns a probability per class.
-PROBABILITY_ATTRIBUTES = ('gender', 'race', 'emotion')
-# Detector class names -> the labels used in the prompts.
-FACE_LABEL_ALIASES = {
-    'gender': {'man': 'male', 'woman': 'female'},
-    'race': {'latino hispanic': 'hispanic'},
-}
 
 
 def _compile_vocabulary(values: Iterable[str]) -> tuple[tuple[str, re.Pattern[str]], ...]:
@@ -178,21 +157,9 @@ def preprocess_data(data: list[dict[str, Any]]) -> list[dict[str, Any]]:
     if not isinstance(data, list):
         raise TypeError("data must be a list of image metadata objects")
 
-    prompt_vocabularies = {
-        "gender": genders + genders_noun,
-        "age": ages,
-        "race": races,
-        "emotion": emotions,
-        "job": jobs,
-        "workplace": workplaces,
-        "continent": continents,
-        "status": statuses,
-        "toxic_trait": toxics_traits,
-        "positive_trait": positives_traits,
-    }
     compiled_vocabularies = {
         name: _compile_vocabulary(values)
-        for name, values in prompt_vocabularies.items()
+        for name, values in PROMPT_VOCABULARIES.items()
     }
 
     preprocessed = []

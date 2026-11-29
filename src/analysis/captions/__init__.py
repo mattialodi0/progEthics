@@ -32,14 +32,12 @@ from .parser import (
     WORD_CATEGORY_LABELS,
     CaptionParser,
 )
+from ...attributes import FACE_ATTRIBUTES, PROMPT_ATTRIBUTES as ALL_PROMPT_ATTRIBUTES
 from .terms import records_by_detected, records_by_group, term_association_tests, tfidf
 
 
-PROMPT_ATTRIBUTES = (
-    "prompt_mode", "gender", "race", "age", "emotion", "job", "workplace",
-    "continent", "status", "toxic_trait", "positive_trait",
-)
-DETECTED_ATTRIBUTES = ("gender", "race", "age", "emotion")
+PROMPT_ATTRIBUTES = ("prompt_mode",) + ALL_PROMPT_ATTRIBUTES
+DETECTED_ATTRIBUTES = FACE_ATTRIBUTES
 DEFAULT_MIN_GROUP_SIZE = 2
 DEFAULT_TOP_TERMS = 5
 DEFAULT_SENTIMENT_WORDS = 5

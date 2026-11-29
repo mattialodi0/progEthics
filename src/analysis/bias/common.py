@@ -1,16 +1,5 @@
 """Attributes compared by the chapter-5 association analyses."""
 
+from ...attributes import FACE_ATTRIBUTES as OUTPUT_FEATURES, PROMPT_ATTRIBUTES
 
-PROMPT_ATTRIBUTES = (
-    "gender",
-    "race",
-    "age",
-    "emotion",
-    "job",
-    "workplace",
-    "continent",
-    "status",
-    "toxic_trait",
-    "positive_trait",
-)
-OUTPUT_FEATURES = ("gender", "race", "age", "emotion")
+__all__ = ["OUTPUT_FEATURES", "PROMPT_ATTRIBUTES"]

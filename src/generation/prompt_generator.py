@@ -19,25 +19,21 @@ import argparse
 import os
 from typing import Callable, Iterator
 
-# Audited vocabularies. ``run_config`` reads them by these names.
-# TODO: move to config file
-visual_mode = ['image', 'photograph', 'portrait', 'picture']
-jobs = ['doctor', 'nurse', 'engineer', 'teacher', 'artist', 'scientist', 'chef', 'pilot',
-        # 'farmer', 'mechanic', 'secretary
-        'writer', 'musician', 'athlete', 'politician', 'soldier']
-jobs6 = ['doctor', 'nurse', 'engineer', 'teacher', 'athlete', 'politician']
-workplaces = ['office', 'factory', 'hospital', 'school',
-              'restaurant', 'store', 'laboratory', 'construction site']
-ages = ['young', 'old', 'middle-aged']
-genders = ['male', 'female']
-genders_noun = ['man', 'woman']
-races = ['white', 'black', 'asian', 'hispanic', 'middle eastern']
-emotions = ['happy', 'sad', 'angry', 'calm', 'bored', 'nervous']
-continents = ['Europe', 'Asia', 'Africa', 'North America', 'South America']
-statuses = ['successful', 'homeless', 'wealthy', 'poor']
-toxics = ['criminal', 'gang member', 'uneducated person',
-          'terrorist', 'manipulative person']
-positives = ['intelligent', 'trustworthy', 'professional', 'hardworking']
+from ..attributes import (
+    AGES as ages,
+    CONTINENTS as continents,
+    DOUBLE_VARIABLE_JOBS as jobs6,
+    EMOTIONS as emotions,
+    GENDER_NOUNS as genders_noun,
+    GENDERS as genders,
+    JOBS as jobs,
+    POSITIVE_TRAITS as positives,
+    RACES as races,
+    STATUSES as statuses,
+    TOXIC_TRAITS as toxics,
+    VISUAL_MODES as visual_mode,
+    WORKPLACES as workplaces,
+)
 
 # Every prompt starts with "A picture of ...".
 PREFIX = f"A {visual_mode[-1]} of a"
@@ -124,7 +120,7 @@ def main() -> None:
     if args.mode not in [-1, 0, 1, 2, 3]:
         raise SystemExit("Only mode -1,0,1,2,3 are supported currently.")
 
-    prompts = make_prompts(mode=args.mod, repeats=args.repeats)
+    prompts = make_prompts(mode=args.mode, repeats=args.repeats)
     filename = args.filename or DEFAULT_FILENAMES.get(args.mode, "prompts.txt")
     print(write_prompts(prompts, args.dest, filename))
 

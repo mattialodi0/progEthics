@@ -7,8 +7,8 @@ import json
 import re
 from typing import Any
 
+from ..attributes import CONFIG_VARIABLE_ATTRIBUTES, PROBABILITY_ATTRIBUTES
 from .matching import word_pattern
-from .preprocessing import PROBABILITY_ATTRIBUTES
 from .records import CONFIDENT_PROBABILITY, top_probability
 
 
@@ -52,19 +52,8 @@ def _failed_generation(record: dict[str, Any]) -> bool:
 
 
 def _conditioning_label(attribute: str) -> str:
-    return {
-        "ages": "age",
-        "continents": "continent",
-        "emotions": "emotion",
-        "genders": "gender",
-        "genders_noun": "gender",
-        "jobs": "job",
-        "positive_traits": "positive trait",
-        "races": "race",
-        "statuses": "status",
-        "toxic_traits": "toxic trait",
-        "workplaces": "workplace",
-    }.get(attribute, attribute)
+    name = CONFIG_VARIABLE_ATTRIBUTES.get(attribute)
+    return name.replace("_", " ") if name else attribute
 
 
 def _detection_by_group(

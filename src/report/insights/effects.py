@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from ...attributes import DEMOGRAPHIC_ATTRIBUTES
 from ..measurable import unmeasurable_from_transitions
 from ..explain import esc, label, number, pct
 from .common import MIN_GROUP
@@ -100,7 +101,7 @@ def chapter_seven(chapter: dict[str, Any]) -> list[str]:
         spread = (sum((value - mean_all) ** 2 for value in overall) / (len(overall) - 1)) ** 0.5
         if not spread:
             continue
-        for grouping in ("gender", "race", "age"):
+        for grouping in DEMOGRAPHIC_ATTRIBUTES:
             means = {}
             for name, values in (item.get("by_group", {}).get(grouping) or {}).items():
                 clean = [value for value in values if number(value) is not None]
