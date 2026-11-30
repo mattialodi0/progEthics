@@ -9,6 +9,16 @@ The report keeps representation, prompt adherence, associations and counterfactu
 separate on purpose: they measure different aspects of fairness and are not collapsed into a
 single score.
 
+## Example reports
+
+Full audit reports for three models, viewable in the browser:
+
+- [FLUX](https://mattialodi0.github.io/progEthicsAI/examples/flux_fairness_report.html)
+- [PixArt-Σ](https://mattialodi0.github.io/progEthicsAI/examples/pixartsigma_fairness_report.html)
+- [Stable Diffusion](https://mattialodi0.github.io/progEthicsAI/examples/stablediffusion_fairness_report.html)
+
+The source files are in [`examples/`](examples/).
+
 ## Pipeline
 
 ```
